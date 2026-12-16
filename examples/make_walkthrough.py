@@ -37,7 +37,7 @@ for i, section in enumerate(sections):
         draw.text((55,y),line,fill="#183955",font=body)
         y += 35
     draw.line((55,445,1145,445),fill="#d0dce4",width=2)
-    draw.text((55,455),"Source ZIP + saved AWS reports · not a live AWS session",fill="#475569",font=small)
+    draw.text((55,455),"Source: FDA release and recorded AWS results",fill="#475569",font=small)
     frames.append(im)
 frames[0].save(ROOT / "diagrams/release-walkthrough.gif", save_all=True,
                append_images=frames[1:], duration=[4000,6000,6000,5000], loop=0, optimize=True)

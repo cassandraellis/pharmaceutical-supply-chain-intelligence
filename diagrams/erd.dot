@@ -1,0 +1,81 @@
+digraph pharma {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.2, nodesep=0.24, ranksep=0.45, splines=polyline,
+         fontname="DejaVu Sans", fontsize=19, labelloc=t, label="PostgreSQL · pharma_db"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [color="#64748b", arrowsize=.6, penwidth=1.1, fontname="DejaVu Sans", fontsize=9, fontcolor="#475569"];
+  subgraph cluster_audit {
+    label="audit"; color="#b8c8d8"; style=rounded; fontcolor="#183955";
+    batch [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#d5e0eb">
+    <TR><TD BGCOLOR="#183955"><FONT COLOR="white"><B>batch</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK  id</TD></TR><TR><TD ALIGN="LEFT">observed, digest, state</TD></TR>
+    <TR><TD ALIGN="LEFT">received, accepted, rejected</TD></TR><TR><TD ALIGN="LEFT">duplicates, timing, counts</TD></TR></TABLE>>];
+    issue [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#d5e0eb">
+    <TR><TD BGCOLOR="#183955"><FONT COLOR="white"><B>issue</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK  id</TD></TR><TR><TD ALIGN="LEFT">FK  batch</TD></TR>
+    <TR><TD ALIGN="LEFT">FK  (batch, line)</TD></TR><TR><TD ALIGN="LEFT">kind, detail</TD></TR></TABLE>>];
+    batch -> issue [label="batch"];
+  }
+  subgraph cluster_staging {
+    label="staging"; color="#b8c8d8"; style=rounded; fontcolor="#183955";
+    raw [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#d5e0eb">
+    <TR><TD BGCOLOR="#183955"><FONT COLOR="white"><B>raw</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK/FK  batch</TD></TR><TR><TD ALIGN="LEFT">PK  line</TD></TR>
+    <TR><TD ALIGN="LEFT">payload (JSONB)</TD></TR></TABLE>>];
+    clean [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#d5e0eb">
+    <TR><TD BGCOLOR="#183955"><FONT COLOR="white"><B>clean</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK/FK  (batch, line)</TD></TR>
+    <TR><TD ALIGN="LEFT">ndc, company, posted</TD></TR><TR><TD ALIGN="LEFT">presentation, drug, form</TD></TR>
+    <TR><TD ALIGN="LEFT">status, availability, reason</TD></TR><TR><TD ALIGN="LEFT">dates, categories, state_hash</TD></TR></TABLE>>];
+    raw -> clean [label="batch + line"];
+  }
+  subgraph cluster_warehouse {
+    label="warehouse"; color="#a3c5bf"; style=rounded; fontcolor="#056960";
+    product [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#c8e2dc">
+    <TR><TD BGCOLOR="#056960"><FONT COLOR="white"><B>dim_product</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK  id</TD></TR><TR><TD ALIGN="LEFT">ndc, presentation</TD></TR></TABLE>>];
+    company [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#c8e2dc">
+    <TR><TD BGCOLOR="#056960"><FONT COLOR="white"><B>dim_company</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK  id</TD></TR><TR><TD ALIGN="LEFT">name</TD></TR></TABLE>>];
+    episode [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#c8e2dc">
+    <TR><TD BGCOLOR="#056960"><FONT COLOR="white"><B>dim_episode</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK  id</TD></TR><TR><TD ALIGN="LEFT">FK  product</TD></TR>
+    <TR><TD ALIGN="LEFT">FK  company</TD></TR><TR><TD ALIGN="LEFT">posted</TD></TR></TABLE>>];
+    version [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#c8e2dc">
+    <TR><TD BGCOLOR="#056960"><FONT COLOR="white"><B>dim_version · SCD2</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK  id</TD></TR><TR><TD ALIGN="LEFT">FK  episode</TD></TR>
+    <TR><TD ALIGN="LEFT">valid_from, valid_to</TD></TR><TR><TD ALIGN="LEFT">status, availability, reason</TD></TR>
+    <TR><TD ALIGN="LEFT">state_hash, discontinued</TD></TR></TABLE>>];
+    fact [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#a3c5bf">
+    <TR><TD BGCOLOR="#044f49"><FONT COLOR="white"><B>fact_snapshot</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK  observed, episode</TD></TR>
+    <TR><TD ALIGN="LEFT">FK  (episode, version)</TD></TR><TR><TD ALIGN="LEFT">FK  (batch, line)</TD></TR>
+    <TR><TD ALIGN="LEFT">drug, form, updated</TD></TR><TR><TD ALIGN="LEFT">categories, enrichment</TD></TR></TABLE>>];
+    manufacturer [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#c8e2dc">
+    <TR><TD BGCOLOR="#056960"><FONT COLOR="white"><B>dim_manufacturer</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK  id</TD></TR><TR><TD ALIGN="LEFT">name</TD></TR></TABLE>>];
+    bridge [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#c8e2dc">
+    <TR><TD BGCOLOR="#056960"><FONT COLOR="white"><B>bridge_manufacturer</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">PK/FK  (observed, episode)</TD></TR><TR><TD ALIGN="LEFT">PK/FK  manufacturer</TD></TR></TABLE>>];
+    product -> episode [label="product"];
+    company -> episode [label="company"];
+    episode -> version [label="episode"];
+    version -> fact [label="episode + version"];
+    fact -> bridge [label="observed + episode"];
+    manufacturer -> bridge [label="manufacturer"];
+    {rank=same; product; company}
+  }
+  batch -> raw [label="batch"];
+  raw -> issue [label="batch + line", constraint=false, style=dashed];
+  clean -> fact [label="batch + line"];
+}

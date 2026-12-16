@@ -28,7 +28,11 @@ One record was flagged for a mismatch between its package NDC and related packag
 
 ## ETL and database design
 
-The database, `pharma_db`, separates the incoming data from the tables used for analysis.
+The database, `pharma_db`, separates the incoming data from the tables used for analysis. The warehouse grain is one shortage episode per FDA release date.
+
+[![PostgreSQL entity relationship diagram](diagrams/erd.svg)](diagrams/erd.svg)
+
+*Select the diagram to view the full-size table relationships.*
 
 | Schema | Tables | Purpose |
 | --- | --- | --- |
@@ -42,23 +46,23 @@ The loader preserves leading zeros in NDCs, standardizes whitespace and dates, v
 
 Changes to status, availability, shortage reason or discontinuation date are stored using **Slowly Changing Dimension Type 2 (SCD Type 2)**. When a state changes, its previous version is closed and a new version is recorded. An unchanged state keeps its existing version. Reprocessing the same release does not create additional facts.
 
-The warehouse load uses a transaction and an advisory lock. Failed loads roll back without losing their audit records. The completed database rows are reconciled before exporting the Parquet snapshot.
+The warehouse load uses a transaction and an advisory lock. Failed warehouse promotion rolls back while retaining staging and audit evidence. The completed database rows are reconciled before exporting the Parquet snapshot.
 
-[Database schema](sql/schema.sql) · [ETL implementation](pipeline.py) · [Warehouse load SQL](sql/load.sql) · [Schema diagram](diagrams/schema.mmd)
+[Database schema](sql/schema.sql) · [ETL implementation](pipeline.py) · [Warehouse load SQL](sql/load.sql) · [Data dictionary](docs/data-dictionary.md)
+
+## Pipeline walkthrough
+
+The walkthrough follows an actual duplicate in the FDA release: two identical Quinapril Hydrochloride records at source lines 286 and 1,360. It shows how the warehouse load retained one presentation and how the saved Athena results reconciled with PostgreSQL.
+
+![Offline pipeline walkthrough using the FDA ZIP and saved AWS results](diagrams/release-walkthrough.gif)
+
+Run the same offline inspection from the repository root with `python3 examples/inspect_release.py`. It reads the original archive and saved reports, checks the duplicate, and compares all six query results before and after replay. No AWS credentials or additional services are needed.
 
 ## What the data shows
 
-The current shortage records include a surprisingly wide range of availability statuses.
+![Shortage classifications and availability](diagrams/shortage-status.svg)
 
-| Availability among current shortage presentations | Count | Share |
-| --- | ---: | ---: |
-| Available | 653 | 58.72% |
-| Unavailable | 292 | 26.26% |
-| Limited availability | 157 | 14.12% |
-| Other descriptions | 10 | 0.90% |
-| Total | 1,112 | 100.00% |
-
-The other 483 presentations in the release were either to be discontinued (423) or resolved (60).
+![Manufacturer representation and shortage reasons](diagrams/shortage-drivers.svg)
 
 - Increased demand was reported for 135 current presentations and active ingredient shortages for 53. A shortage reason was missing in 648 records, limiting comparisons across causes.
 - Hospira, Fresenius Kabi USA and Hikma Pharmaceuticals USA accounted for 411 of the 1,112 current presentations combined (36.96%), based on fractional manufacturer attribution. This is their representation in the shortage records, not their market share.
@@ -77,7 +81,15 @@ GROUP BY availability
 ORDER BY presentations DESC;
 ```
 
-More queries are in [sql/insights.sql](sql/insights.sql) and [aws/compare.sql](aws/compare.sql).
+The first three rows returned by this query:
+
+| Availability | Presentations | Distinct packages |
+| --- | ---: | ---: |
+| Available | 653 | 650 |
+| Unavailable | 292 | 292 |
+| Limited Availability | 157 | 156 |
+
+[More query results](docs/query-results.md) · [PostgreSQL queries](sql/insights.sql) · [Athena queries](aws/compare.sql)
 
 ## Testing and results
 

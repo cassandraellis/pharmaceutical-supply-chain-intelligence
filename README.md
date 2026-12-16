@@ -93,7 +93,7 @@ The first three rows returned by this query:
 
 ## Testing and results
 
-The AWS deployment was tested in US East (Ohio). PostgreSQL, the S3 Parquet export and Athena all returned 1,595 records. All six production Athena query results matched their PostgreSQL equivalents before and after replay.
+PostgreSQL, the S3 Parquet export and Athena all returned 1,595 records. All six production Athena query results matched their PostgreSQL equivalents before and after replay.
 
 | Test or measurement | Result |
 | --- | --- |

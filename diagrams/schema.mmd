@@ -1,0 +1,12 @@
+erDiagram
+    audit_batch ||--o{ staging_raw : receives
+    audit_batch ||--o{ audit_issue : records
+    staging_raw ||--o| staging_clean : validates
+    staging_raw o|--o{ audit_issue : identifies
+    staging_clean ||--o| fact_snapshot : supplies
+    dim_product ||--o{ dim_episode : describes
+    dim_company ||--o{ dim_episode : reports
+    dim_episode ||--|{ dim_version : tracks
+    dim_version ||--o{ fact_snapshot : applies
+    fact_snapshot ||--o{ bridge_manufacturer : links
+    dim_manufacturer ||--o{ bridge_manufacturer : labels

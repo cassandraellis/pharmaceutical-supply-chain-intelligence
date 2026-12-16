@@ -1,0 +1,18 @@
+flowchart LR
+    FDA[openFDA ZIP] --> Extract[Glue extraction]
+    Extract --> Raw[(S3 raw archive)]
+    Raw --> Load[Private Glue job]
+    Secrets[AWS Secrets Manager] -.-> Load
+    subgraph RDS["RDS PostgreSQL · pharma_db"]
+        Stage[Raw and clean staging] --> Dimensions[Dimensions and SCD Type 2]
+        Dimensions --> Facts[Snapshot facts]
+        Facts --> View[Reporting view]
+        Audit[Batch and issue logs]
+    end
+    Load --> Stage
+    Load --> Audit
+    View --> Export[Glue Parquet export]
+    Export --> Curated[(S3 dated snapshots)]
+    Curated --> Athena[Amazon Athena]
+    Catalog[Glue Data Catalog] -.-> Athena
+    View --> SQL[PostgreSQL analytics]

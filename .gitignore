@@ -1,0 +1,37 @@
+# Local database, reports, runtime configuration and credentials
+.local/
+.aws/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.pgpass
+.pg_service.conf
+credentials
+*credentials*.json
+*secret*.json
+deployment.json
+*.log
+*.tfstate*
+*.tfvars
+
+# Python and editor state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.DS_Store
+.idea/
+.vscode/
+
+# Local extracts and archives. Keep only the public FDA regression fixture.
+*.parquet
+*.zip
+!/drug-shortages-0001-of-0001.json.zip
+/drug-shortages-*.json
+/glue_job.py

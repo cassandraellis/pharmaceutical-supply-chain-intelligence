@@ -1,0 +1,13 @@
+{
+  "account": "<account>",
+  "host": "<host>",
+  "vpc": "<vpc>",
+  "instance": "<instance>",
+  "cidr": "<cidr>",
+  "existing_group": "<existing_group>",
+  "subnet": "<subnet>",
+  "client_group": "<client_group>",
+  "endpoint_group": "<endpoint_group>",
+  "bootstrap_secret": "<bootstrap_secret>",
+  "loader_secret": "<loader_secret>"
+}

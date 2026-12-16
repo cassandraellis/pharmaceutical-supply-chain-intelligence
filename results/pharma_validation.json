@@ -1,0 +1,796 @@
+[
+  {
+    "ms": 702,
+    "bytes": 9003,
+    "rows": [
+      [
+        "drug",
+        "current_presentations",
+        "oldest_posting_days"
+      ],
+      [
+        "Atropine Sulfate Injection",
+        "17",
+        "5458"
+      ],
+      [
+        "Fentanyl Citrate Injection",
+        "20",
+        "5458"
+      ],
+      [
+        "Epinephrine Bitartrate, Lidocaine Hydrochloride Injection",
+        "22",
+        "5406"
+      ],
+      [
+        "Lidocaine Hydrochloride Injection",
+        "65",
+        "5406"
+      ],
+      [
+        "Cefotaxime Sodium Powder, for Solution",
+        "6",
+        "4315"
+      ],
+      [
+        "Sodium Acetate Injection",
+        "15",
+        "3964"
+      ],
+      [
+        "Sodium Bicarbonate Injection",
+        "11",
+        "3572"
+      ],
+      [
+        "Hydromorphone Hydrochloride Injection",
+        "26",
+        "3328"
+      ],
+      [
+        "Morphine Sulfate Injection",
+        "24",
+        "3328"
+      ],
+      [
+        "Dobutamine Hydrochloride Injection",
+        "10",
+        "3322"
+      ],
+      [
+        "Dopamine Hydrochloride Injection",
+        "11",
+        "3322"
+      ],
+      [
+        "Heparin Sodium Injection",
+        "8",
+        "3314"
+      ],
+      [
+        "Bupivacaine Hydrochloride, Epinephrine Bitartrate Injection",
+        "26",
+        "3216"
+      ],
+      [
+        "Bupivacaine Hydrochloride Injection",
+        "57",
+        "3216"
+      ],
+      [
+        "Ketorolac Tromethamine Injection",
+        "25",
+        "3185"
+      ],
+      [
+        "Ropivacaine Hydrochloride Injection",
+        "49",
+        "3185"
+      ],
+      [
+        "Lorazepam Injection",
+        "11",
+        "3144"
+      ],
+      [
+        "Dexamethasone Sodium Phosphate Injection",
+        "19",
+        "2863"
+      ],
+      [
+        "Echothiophate Iodide Ophthalmic Solution",
+        "1",
+        "2635"
+      ],
+      [
+        "Midazolam Hydrochloride Injection",
+        "30",
+        "2444"
+      ]
+    ]
+  },
+  {
+    "ms": 585,
+    "bytes": 9230,
+    "rows": [
+      [
+        "status",
+        "presentations",
+        "episodes"
+      ],
+      [
+        "Current",
+        "1112",
+        "1112"
+      ],
+      [
+        "Resolved",
+        "60",
+        "60"
+      ],
+      [
+        "To Be Discontinued",
+        "423",
+        "423"
+      ]
+    ]
+  },
+  {
+    "ms": 737,
+    "bytes": 4687,
+    "rows": [
+      [
+        "label",
+        "presentations",
+        "pct_of_current"
+      ],
+      [
+        "Hospira, Inc.",
+        "182.0",
+        "16.37"
+      ],
+      [
+        "Fresenius Kabi USA, LLC",
+        "144.0",
+        "12.95"
+      ],
+      [
+        "Hikma Pharmaceuticals USA Inc.",
+        "85.0",
+        "7.64"
+      ],
+      [
+        "Unreported",
+        "70.0",
+        "6.29"
+      ],
+      [
+        "Baxter Healthcare Corporation",
+        "50.0",
+        "4.5"
+      ],
+      [
+        "Eugia US LLC",
+        "34.0",
+        "3.06"
+      ],
+      [
+        "Somerset Therapeutics, LLC",
+        "25.0",
+        "2.25"
+      ],
+      [
+        "Sagent Pharmaceuticals",
+        "22.0",
+        "1.98"
+      ],
+      [
+        "B. Braun Medical Inc.",
+        "19.0",
+        "1.71"
+      ],
+      [
+        "Baxter Healthcare Company",
+        "19.0",
+        "1.71"
+      ],
+      [
+        "Pharmacia & Upjohn Company LLC",
+        "16.0",
+        "1.44"
+      ],
+      [
+        "Sun Pharmaceutical Industries, Inc.",
+        "16.0",
+        "1.44"
+      ],
+      [
+        "Teva Pharmaceuticals USA, Inc.",
+        "16.0",
+        "1.44"
+      ],
+      [
+        "Amneal Pharmaceuticals LLC",
+        "14.0",
+        "1.26"
+      ],
+      [
+        "Elite Laboratories, Inc.",
+        "14.0",
+        "1.26"
+      ],
+      [
+        "ICU Medical, Inc.",
+        "14.0",
+        "1.26"
+      ],
+      [
+        "Mylan Institutional LLC",
+        "14.0",
+        "1.26"
+      ],
+      [
+        "Takeda Pharmaceuticals America, Inc.",
+        "13.0",
+        "1.17"
+      ],
+      [
+        "Alvogen Inc.",
+        "12.0",
+        "1.08"
+      ],
+      [
+        "Chartwell RX, LLC",
+        "11.0",
+        "0.99"
+      ],
+      [
+        "Vertical Pharmaceuticals, LLC",
+        "11.0",
+        "0.99"
+      ],
+      [
+        "Teva Parenteral Medicines, Inc.",
+        "10.0",
+        "0.9"
+      ],
+      [
+        "Accord Healthcare, Inc.",
+        "9.0",
+        "0.81"
+      ],
+      [
+        "Meitheal Pharmaceuticals Inc.",
+        "9.0",
+        "0.81"
+      ],
+      [
+        "Sandoz Inc",
+        "9.0",
+        "0.81"
+      ],
+      [
+        "Apotex Corp.",
+        "8.0",
+        "0.72"
+      ],
+      [
+        "FRESENIUS KABI USA, LLC",
+        "7.0",
+        "0.63"
+      ],
+      [
+        "Granules Pharmaceuticals Inc.",
+        "7.0",
+        "0.63"
+      ],
+      [
+        "Lannett Company, LLC",
+        "7.0",
+        "0.63"
+      ],
+      [
+        "Mylan Pharmaceuticals Inc.",
+        "7.0",
+        "0.63"
+      ],
+      [
+        "Rhodes Pharmaceuticals LLC",
+        "7.0",
+        "0.63"
+      ],
+      [
+        "SUNRISE PHARMACEUTICAL, INC.",
+        "7.0",
+        "0.63"
+      ],
+      [
+        "Solco Healthcare US,LLC",
+        "7.0",
+        "0.63"
+      ],
+      [
+        "Teva Pharmaceuticals, Inc.",
+        "7.0",
+        "0.63"
+      ],
+      [
+        "Trigen Laboratories, LLC",
+        "7.0",
+        "0.63"
+      ],
+      [
+        "Aurobindo Pharma Limited",
+        "6.0",
+        "0.54"
+      ],
+      [
+        "Avenacy, LLC",
+        "6.0",
+        "0.54"
+      ],
+      [
+        "Camber Pharmaceuticals, Inc.",
+        "6.0",
+        "0.54"
+      ],
+      [
+        "EPIC PHARMA, LLC",
+        "6.0",
+        "0.54"
+      ],
+      [
+        "Heritage Pharmaceuticals Inc. d/b/a Avet Pharmaceuticals Inc.",
+        "6.0",
+        "0.54"
+      ],
+      [
+        "ICU Medical Inc.",
+        "6.0",
+        "0.54"
+      ],
+      [
+        "International Medication Systems, Limited",
+        "6.0",
+        "0.54"
+      ],
+      [
+        "Lupin Pharmaceuticals, Inc.",
+        "6.0",
+        "0.54"
+      ],
+      [
+        "Novadoz Pharmaceuticals LLC",
+        "6.0",
+        "0.54"
+      ],
+      [
+        "SpecGx LLC",
+        "6.0",
+        "0.54"
+      ],
+      [
+        "Actavis Pharma, Inc.",
+        "5.0",
+        "0.45"
+      ],
+      [
+        "Epic Pharma, LLC",
+        "5.0",
+        "0.45"
+      ],
+      [
+        "Lannett Company",
+        "5.0",
+        "0.45"
+      ],
+      [
+        "Oryza Pharmaceuticals Inc.",
+        "5.0",
+        "0.45"
+      ],
+      [
+        "Accord Healthcare Inc.",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "BPI Labs LLC",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "Civica, Inc.",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "Janssen Pharmaceuticals, Inc.",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "Lannett Company, Inc.",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "MILLA PHARMACEUTICALS INC.",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "Natco Pharma USA LLC",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "PADAGIS US LLC",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "Solco Healthcare US, LLC",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "WG Critical Care, LLC",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "XGen Pharmaceuticals DJB, Inc.",
+        "4.0",
+        "0.36"
+      ],
+      [
+        "Accord Healthcare, Inc.,",
+        "3.0",
+        "0.27"
+      ],
+      [
+        "Alembic Pharmaceuticals Inc.",
+        "3.0",
+        "0.27"
+      ],
+      [
+        "Armas Pharmaceuticals Inc.",
+        "3.0",
+        "0.27"
+      ],
+      [
+        "Exela Pharma Sciences, LLC",
+        "3.0",
+        "0.27"
+      ],
+      [
+        "Genzyme Corporation",
+        "3.0",
+        "0.27"
+      ],
+      [
+        "Par Health USA, LLC",
+        "3.0",
+        "0.27"
+      ],
+      [
+        "Pfizer Laboratories Div Pfizer Inc",
+        "3.0",
+        "0.27"
+      ],
+      [
+        "Piramal Critical Care Inc",
+        "3.0",
+        "0.27"
+      ],
+      [
+        "Sandoz Inc.",
+        "3.0",
+        "0.27"
+      ],
+      [
+        "SteriMax Inc.",
+        "3.0",
+        "0.27"
+      ],
+      [
+        "AVYXA Pharma, LLC",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "American Regent, Inc.",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "CIVICA, INC.",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "Dr.Reddy's Laboratories Inc",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "FOSUN PHARMA USA INC",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "Fosun Pharma USA Inc",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "Fresenius Kabi, USA LLC",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "Huons Co., Ltd.",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "Medefil, Inc.",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "Meitheal Pharmaceuticals Inc",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "Novo Nordisk",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "Piramal Critical Care, Inc.",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "WG Critical Care, LLC.",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "Wilshire Pharmaceuticals, Inc.",
+        "2.0",
+        "0.18"
+      ],
+      [
+        "Avenacy Inc.",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "BTG INTERNATIONAL INC.",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "BluePoint Laboratories",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Celgene Corporation",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Curium US LLC",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Dr. Reddy's Laboratories Inc.",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Fera Pharmaceuticals, LLC",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Fosun Pharma USA Inc.",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "LABORATRIOS ATRAL, S.A.",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Lifsa Drugs LLC",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Long Grove Pharmaceuticals, LLC",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Medexus Pharma, Inc.",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Micro Labs Limited",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Nephron Pharmaceuticals Corporation",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Novo Nordisk Pharmaceutical Industries, LP",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Omnivium Pharmaceuticals LLC",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Rising Pharma Holdings, Inc.",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Sanofi-Aventis U.S. LLC",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Slate Run Pharmaceuticals",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Spectra Medical Devices, LLC",
+        "1.0",
+        "0.09"
+      ],
+      [
+        "Viatris Specialty LLC",
+        "1.0",
+        "0.09"
+      ]
+    ]
+  },
+  {
+    "ms": 559,
+    "bytes": 1380,
+    "rows": [
+      [
+        "reason_group",
+        "presentations"
+      ],
+      [
+        "Unreported",
+        "648"
+      ],
+      [
+        "Other",
+        "189"
+      ],
+      [
+        "Demand increase for the drug",
+        "135"
+      ],
+      [
+        "Shortage of an active ingredient",
+        "53"
+      ],
+      [
+        "Discontinuation of the manufacture of the drug",
+        "50"
+      ],
+      [
+        "Delay in shipping of the drug",
+        "21"
+      ],
+      [
+        "Requirements related to complying with good manufacturing practices",
+        "13"
+      ],
+      [
+        "Regulatory delay",
+        "2"
+      ],
+      [
+        "Shortage of an inactive ingredient component",
+        "1"
+      ]
+    ]
+  },
+  {
+    "ms": 578,
+    "bytes": 16144,
+    "rows": [
+      [
+        "availability",
+        "presentations",
+        "packages"
+      ],
+      [
+        "Available",
+        "653",
+        "650"
+      ],
+      [
+        "Unavailable",
+        "292",
+        "292"
+      ],
+      [
+        "Limited Availability",
+        "157",
+        "156"
+      ],
+      [
+        "Unavailable, 45 days",
+        "3",
+        "3"
+      ],
+      [
+        "Unavailable, Next Delivery and Estimated Recovery: December 2026",
+        "2",
+        "2"
+      ],
+      [
+        "Unvailable",
+        "1",
+        "1"
+      ],
+      [
+        "Next Delivery and Estimated Recovery: December 2029",
+        "1",
+        "1"
+      ],
+      [
+        "Limited Availability, Next Delivery and Estimated Recovery: December 2029",
+        "1",
+        "1"
+      ],
+      [
+        "Unavailable, 20 days",
+        "1",
+        "1"
+      ],
+      [
+        "Unavailable, Next Delivery and Estimated Recovery: December 2029",
+        "1",
+        "1"
+      ]
+    ]
+  },
+  {
+    "ms": 1053,
+    "bytes": 20721,
+    "rows": [
+      [
+        "observed",
+        "old_status",
+        "new_status",
+        "old_availability",
+        "new_availability",
+        "presentations"
+      ]
+    ]
+  }
+]
